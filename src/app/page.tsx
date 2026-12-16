@@ -1,5 +1,5 @@
 "use client";
-
+import { GameScreen } from "./game-screen";
 import { useState } from "react";
 import { authClient } from "@/lib/auth-client";
 
@@ -37,7 +37,7 @@ export default function Home() {
 
   if (session) {
     return (
-      <main className="mx-auto max-w-sm p-8 space-y-4">
+      <main className="mx-auto max-w-md p-8 space-y-4">
         <h1 className="text-2xl font-bold">Тренажёр реакции</h1>
         <p>
           Вы вошли как{" "}
@@ -49,6 +49,7 @@ export default function Home() {
         >
           Выйти
         </button>
+        <GameScreen />
       </main>
     );
   }
