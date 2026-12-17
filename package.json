@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest",
-    "ws": "tsx --env-file=.env src/server/ws-server.ts"
+    "ws": "tsx --env-file=.env src/server/ws-server.ts",
+    "dev:all": "concurrently -n web,ws -c blue,green \"npm run dev\" \"npm run ws\""
   },
   "dependencies": {
     "@tanstack/react-query": "^5.108.7",
@@ -31,6 +32,8 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/ws": "^8.18.2",
+    "concurrently": "^10.1.0",
+    "dotenv": "^18.0.10",
     "drizzle-kit": "^0.31.11",
     "eslint": "^10",
     "eslint-config-next": "16.5.2",
