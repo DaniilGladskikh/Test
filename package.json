@@ -9,7 +9,8 @@
     "lint": "eslint",
     "test": "vitest",
     "ws": "tsx --env-file=.env src/server/ws-server.ts",
-    "dev:all": "concurrently -n web,ws -c blue,green \"npm run dev\" \"npm run ws\""
+    "dev:all": "concurrently -n web,ws -c blue,green \"npm run dev\" \"npm run ws\"",
+    "db:push": "drizzle-kit push"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.108.7",
