@@ -2,6 +2,7 @@
 import { GameScreen } from "./game-screen";
 import { useState } from "react";
 import { authClient } from "@/lib/auth-client";
+import Link from "next/link";
 
 export default function Home() {
   const { data: session, isPending } = authClient.useSession();
@@ -49,6 +50,9 @@ export default function Home() {
         >
           Выйти
         </button>
+        <Link href="/history" className="block text-blue-400 underline">
+          История дуэлей
+        </Link>
         <GameScreen />
       </main>
     );
