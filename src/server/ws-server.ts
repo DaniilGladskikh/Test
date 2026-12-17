@@ -4,6 +4,8 @@ import { z } from "zod";
 import { auth } from "./auth";
 import { RoomRegistry } from "./matches/registry";
 import type { RoomEvent } from "./matches/room";
+import { snapshotMatch } from "./matches/snapshot";
+import { saveMatch } from "./save-match";
 
 const PORT = Number(process.env.WS_PORT ?? 3001);
 const ALLOWED_ORIGINS = (
@@ -39,6 +41,16 @@ function broadcast(roomId: string, event: RoomEvent) {
     const c = clients.get(userId);
     if (c) send(c.ws, { type: "event", event });
   }
+
+  if (event.type === "matchFinished") {
+    // снимок делаем сразу: после рассылки комната удаляется
+    const room = registry.get(roomId);
+    if (room) {
+      const snapshot = snapshotMatch(room);
+      saveMatch(snapshot).catch((e) => console.error("saveMatch failed", e));
+    }
+  }
+
   // комната закрылась, рассылать больше некому
   if (event.type === "matchFinished" || event.type === "cancelled") {
     roomMembers.delete(roomId);

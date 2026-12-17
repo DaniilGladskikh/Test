@@ -105,6 +105,9 @@ export class Room {
     this.match.addPlayer(id, true);
     this.bots.set(id, this.botProfile);
   }
+  botProfileOf(id: PlayerId): BotProfile | undefined {
+    return this.bots.get(id);
+  }
 
   start(requesterId: PlayerId): void {
     if (requesterId !== this.hostId) throw new Error("Only host can start");
