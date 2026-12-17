@@ -53,6 +53,9 @@ export default function Home() {
         <Link href="/history" className="block text-blue-400 underline">
           История дуэлей
         </Link>
+        <Link href="/leaderboard" className="block text-blue-400 underline">
+          Таблица лидеров
+        </Link>
         <GameScreen />
       </main>
     );
